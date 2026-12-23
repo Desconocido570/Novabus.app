@@ -1,0 +1,21 @@
+NOVABUS - PROYECTO PARA GENERAR LA APK
+=======================================
+
+OPCION A (sin instalar nada, recomendada): GitHub
+1. Crea una cuenta gratis en github.com y un repositorio nuevo (ej. "novabus-app").
+2. Sube TODO el contenido de esta carpeta (incluida la carpeta oculta .github).
+3. Entra a la pestana "Actions" > "Compilar APK NovaBus" > "Run workflow".
+4. Espera 3 a 5 minutos. Al terminar, abre la ejecucion y descarga
+   "NovaBus-apk" (contiene app-debug.apk dentro de un .zip).
+5. Pasa app-debug.apk al celular y abrelo. Si Android lo pide, activa
+   "Instalar apps de origen desconocido".
+
+OPCION B: en tu computadora (Node 18+, Android Studio, JDK 17)
+   npm install
+   npx cap add android
+   npx cap sync android
+   npx cap open android
+   En Android Studio: Build > Build Bundle(s) / APK(s) > Build APK(s)
+   La APK queda en android/app/build/outputs/apk/debug/
+
+Para cambiar el contenido de la app, edita www/index.html y repite.
