@@ -20,7 +20,13 @@ jobs:
       - run: npx cap sync android
       - name: Compilar APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: |
+          for i in 1 2 3 4; do
+            ./gradlew assembleDebug && exit 0
+            echo "Reintentando en 60 segundos..."
+            sleep 60
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: NovaBus-apk
